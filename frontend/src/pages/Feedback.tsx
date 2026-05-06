@@ -148,11 +148,7 @@ export default function Feedback() {
                 <button
                   key={item}
                   onClick={() => setFilter(item)}
-                  className={`px-3 py-1.5 rounded-xl text-xs ${
-                    filter === item
-                      ? "text-white bg-gradient-to-r from-rose-700 via-red-700 to-red-900"
-                      : "glass-panel"
-                  }`}
+                  className={`text-xs ${filter === item ? "btn-primary" : "btn-ghost"} px-4 py-1.5 min-h-0`}
                 >
                   {item === "all" ? "все" : STATUS_LABEL[item]}
                 </button>

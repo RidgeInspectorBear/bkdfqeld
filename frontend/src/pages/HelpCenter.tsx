@@ -91,7 +91,7 @@ export default function HelpCenter() {
             <button
               onClick={askAi}
               disabled={aiLoading || !query.trim()}
-              className="shrink-0 px-4 py-2 rounded-xl text-white bg-gradient-to-r from-rose-700 via-red-700 to-red-900 disabled:opacity-50"
+              className="btn-primary shrink-0 text-sm px-5 py-2 min-h-0"
             >
               {aiLoading ? "Думаю..." : "Спросить AI"}
             </button>
@@ -108,7 +108,7 @@ export default function HelpCenter() {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setActiveCategory(null)}
-            className={`px-3 py-1.5 rounded-xl text-xs transition ${!activeCategory ? "text-white bg-gradient-to-r from-rose-700 via-red-700 to-red-900" : "glass-panel"}`}
+            className={`${!activeCategory ? "btn-primary" : "btn-ghost"} text-xs px-4 py-1.5 min-h-0`}
           >
             Все
           </button>
@@ -116,7 +116,7 @@ export default function HelpCenter() {
             <button
               key={cat}
               onClick={() => setActiveCategory((prev) => (prev === cat ? null : cat))}
-              className={`px-3 py-1.5 rounded-xl text-xs transition ${activeCategory === cat ? "text-white bg-gradient-to-r from-rose-700 via-red-700 to-red-900" : "glass-panel"}`}
+              className={`${activeCategory === cat ? "btn-primary" : "btn-ghost"} text-xs px-4 py-1.5 min-h-0`}
             >
               {cat}
             </button>
