@@ -259,7 +259,7 @@ export default function Landing() {
           variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Возможности платформы</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--muted)] mb-3"><span className="text-primary font-semibold">[01]</span> Возможности платформы</p>
           <h2 className="font-display font-bold text-4xl md:text-5xl mb-4">Всё для вашего роста</h2>
           <p className="text-[var(--muted)] text-lg max-w-xl mx-auto">
             Инструменты, которые превращают обучение в удовольствие
@@ -290,7 +290,7 @@ export default function Landing() {
             variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Как это работает</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--muted)] mb-3"><span className="text-primary font-semibold">[02]</span> Как это работает</p>
             <h2 className="font-display font-bold text-4xl md:text-5xl">Три шага до результата</h2>
           </motion.div>
 
@@ -326,7 +326,7 @@ export default function Landing() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
         >
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Направления</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--muted)] mb-3"><span className="text-primary font-semibold">[03]</span> Направления</p>
             <h2 className="font-display font-bold text-4xl md:text-5xl">Выберите свой трек</h2>
           </div>
           <Link to="/register" className="btn-secondary px-5 py-2.5 text-sm w-fit gap-1.5">
@@ -359,7 +359,7 @@ export default function Landing() {
             className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
           >
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Каталог</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--muted)] mb-3"><span className="text-primary font-semibold">[04]</span> Каталог</p>
               <h2 className="font-display font-bold text-4xl md:text-5xl">Популярные курсы</h2>
             </div>
             <Link to="/register" className="btn-primary px-5 py-2.5 text-sm w-fit gap-1.5">
@@ -466,13 +466,11 @@ export default function Landing() {
               Зарегистрируйтесь бесплатно и начните первый урок прямо сейчас
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/register"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-primary font-semibold rounded-xl hover:bg-primary-50 transition-colors shadow-lg">
+              <Link to="/register" className="btn-cta-light">
                 Зарегистрироваться
                 <ArrowRight size={18} />
               </Link>
-              <Link to="/login"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 border border-white/20 transition-colors">
+              <Link to="/login" className="btn-cta-outline">
                 У меня уже есть аккаунт
               </Link>
             </div>

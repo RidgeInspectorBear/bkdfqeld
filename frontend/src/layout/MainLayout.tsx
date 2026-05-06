@@ -380,8 +380,8 @@ export default function MainLayout({ children }: MainLayoutProps) {
         {/* Nav */}
         <nav className="flex flex-col gap-0.5 p-3 flex-1 mt-2">
           {!collapsed && (
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--muted)] px-3 py-1 mb-1">
-              Главное
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--muted)] px-3 py-1 mb-1">
+              <span className="text-primary">[01]</span> Главное
             </p>
           )}
           <NavLink to="/dashboard" label="Панель" icon={LayoutDashboard} />
@@ -392,8 +392,8 @@ export default function MainLayout({ children }: MainLayoutProps) {
           {isTeacherOrAdmin && (
             <>
               {!collapsed && (
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--muted)] px-3 py-1 mt-3 mb-1">
-                  Преподавание
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--muted)] px-3 py-1 mt-3 mb-1">
+                  <span className="text-primary">[02]</span> Преподавание
                 </p>
               )}
               {!collapsed && (
@@ -416,8 +416,8 @@ export default function MainLayout({ children }: MainLayoutProps) {
           {isAdmin && (
             <>
               {!collapsed && (
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--muted)] px-3 py-1 mt-3 mb-1">
-                  Управление
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--muted)] px-3 py-1 mt-3 mb-1">
+                  <span className="text-primary">[03]</span> Управление
                 </p>
               )}
               {!collapsed && (

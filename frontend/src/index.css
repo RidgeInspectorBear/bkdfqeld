@@ -54,16 +54,18 @@
     line-height: 1.6;
   }
 
-  /* Заголовки в стиле ithozyaeva.ru — Unbounded uppercase. */
-  h1, h2, h3, h4, h5, h6 {
+  /* Заголовки в стиле ithozyaeva.ru — Unbounded uppercase.
+     Используем селектор с [class] чтобы перебивать Tailwind utility-классы
+     вроде tracking-tight / normal-case (специфичность 0,1,1 vs 0,1,0). */
+  h1, h2, h3, h4, h5, h6,
+  h1[class], h2[class], h3[class], h4[class], h5[class], h6[class] {
     font-family: "Unbounded", "Space Grotesk", "Inter", sans-serif;
     font-weight: 600;
     letter-spacing: 0.04em;
     line-height: 1.25;
     text-transform: uppercase;
   }
-
-  h1 { line-height: 1.15; }
+  h1, h1[class] { line-height: 1.15; }
 
   code, kbd, samp, pre {
     font-family: "JetBrains Mono", "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
@@ -185,16 +187,42 @@
     outline-offset: 2px;
   }
 
-  /* ── Nav item ── */
+  /* CTA-кнопки на красной плашке: bg white→primary текст */
+  .btn-cta-light {
+    @apply btn-base;
+    background-color: #FFFFFF;
+    color: var(--primary);
+  }
+  .btn-cta-light:not(:disabled):hover {
+    background-color: transparent;
+    color: #FFFFFF;
+    box-shadow: inset 0 0 0 2px #FFFFFF;
+  }
+  .btn-cta-outline {
+    @apply btn-base;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  }
+  .btn-cta-outline:not(:disabled):hover {
+    background-color: #FFFFFF;
+    color: var(--primary);
+    box-shadow: inset 0 0 0 2px #FFFFFF;
+  }
+
+  /* ── Nav item ── pill в стиле ithozyaeva, transition 0.3s ease-in-out */
   .nav-item {
-    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-full font-medium text-sm
            text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface)]
-           transition-all duration-150 cursor-pointer;
+           cursor-pointer;
+    transition: all 0.3s ease-in-out;
   }
 
   .nav-item-active {
-    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-sm
-           text-white bg-primary shadow-red transition-all duration-150;
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-full font-semibold text-sm
+           text-white bg-primary;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
   }
 
   /* ── Badge ── */

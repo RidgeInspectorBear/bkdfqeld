@@ -1451,7 +1451,7 @@ export default function Course() {
                               e.stopPropagation();
                               enrollCourse(course.id);
                             }}
-                            className="text-[10px] px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-primary-700 transition-colors font-semibold"
+                            className="btn-primary text-[10px] px-3 py-1.5 min-h-0"
                           >
                             Записаться
                           </button>
