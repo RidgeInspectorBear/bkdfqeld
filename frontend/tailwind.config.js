@@ -36,8 +36,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Space Grotesk", "Inter", "sans-serif"],
+        sans: ["Inter", "Inter Variable", "system-ui", "sans-serif"],
+        display: ["Unbounded", "Space Grotesk", "Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "JetBrains Mono Variable", "ui-monospace", "Menlo", "monospace"],
       },
       fontSize: {
         'xs':   ['0.8125rem', { lineHeight: '1.125rem' }],

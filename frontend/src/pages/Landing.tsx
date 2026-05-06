@@ -112,9 +112,18 @@ export default function Landing() {
           />
 
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--muted)]">
-            <a href="#features" className="hover:text-[var(--text)] transition-colors">Возможности</a>
-            <a href="#tracks" className="hover:text-[var(--text)] transition-colors">Треки</a>
-            <a href="#courses" className="hover:text-[var(--text)] transition-colors">Каталог</a>
+            <a href="#features" className="hover:text-[var(--text)] transition-colors group">
+              <span className="font-mono text-[10px] text-primary mr-1.5 align-middle">[01]</span>
+              <span className="align-middle">Возможности</span>
+            </a>
+            <a href="#tracks" className="hover:text-[var(--text)] transition-colors group">
+              <span className="font-mono text-[10px] text-primary mr-1.5 align-middle">[02]</span>
+              <span className="align-middle">Треки</span>
+            </a>
+            <a href="#courses" className="hover:text-[var(--text)] transition-colors group">
+              <span className="font-mono text-[10px] text-primary mr-1.5 align-middle">[03]</span>
+              <span className="align-middle">Каталог</span>
+            </a>
           </div>
 
           <div className="flex items-center gap-2">
@@ -152,9 +161,19 @@ export default function Landing() {
           Образование нового уровня
         </motion.div>
 
+        <motion.p
+          variants={fadeUp} initial="hidden" animate="show" custom={0}
+          className="font-mono text-xs sm:text-sm text-[var(--muted)] mb-4 select-none"
+        >
+          <span className="text-primary">community@gradus</span>
+          <span>:~$ ./</span>
+          <span className="text-[var(--text-2)]">welcome</span>
+          <span className="text-[var(--muted)]"> --start</span>
+        </motion.p>
+
         <motion.h1
           variants={fadeUp} initial="hidden" animate="show" custom={1}
-          className="font-display font-bold text-5xl md:text-7xl lg:text-8xl tracking-tight mb-6 max-w-4xl"
+          className="font-display text-5xl md:text-7xl lg:text-8xl mb-6 max-w-4xl"
         >
           Стань разработчиком{" "}
           <span className="text-gradient-red">через практику</span>

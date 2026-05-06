@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+/* Fonts copied from ithozyaeva.ru — Unbounded (display), Inter (body), JetBrains Mono (code/labels). */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -47,15 +48,25 @@
     min-height: 100vh;
     color: var(--text);
     background-color: var(--bg);
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Inter", "Inter Variable", system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
     font-size: 16px;
     line-height: 1.6;
   }
 
-  h1, h2, h3, h4, h5 {
-    font-family: "Space Grotesk", "Inter", sans-serif;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+  /* Заголовки в стиле ithozyaeva.ru — Unbounded uppercase. */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Unbounded", "Space Grotesk", "Inter", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  h1 { line-height: 1.15; }
+
+  code, kbd, samp, pre {
+    font-family: "JetBrains Mono", "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
   }
 
   ::selection {
@@ -87,24 +98,91 @@
            transition-all duration-200;
   }
 
-  /* ── Buttons ── */
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl
-           bg-primary hover:bg-primary-700 active:bg-primary-800
-           text-white shadow-red transition-all duration-200
-           hover:shadow-red-lg hover:-translate-y-px active:translate-y-0;
+  /* ── Buttons ──
+     Геометрия и анимации заимствованы у ithozyaeva.ru: pill-радиус 50px,
+     min-height 48px, padding 11px 26px, транзишн 0.3s ease-in-out,
+     прозрачный 4px-бордюр-резерв, чтобы hover не дёргал layout.
+     Цветовая схема — текущая (красный/бордо). */
+  .btn-base {
+    font-family: "Inter", "Inter Variable", sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    border-radius: 9999px;
+    min-height: 48px;
+    padding: 11px 26px;
+    border: 4px solid transparent;
+    transition: all 0.3s ease-in-out;
+    @apply inline-flex items-center justify-center gap-2 cursor-pointer text-center select-none;
   }
 
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 font-medium rounded-xl
-           bg-transparent hover:bg-[var(--surface)] border border-[var(--border)]
-           text-[var(--text-2)] transition-all duration-200;
+  .btn-primary {
+    @apply btn-base bg-primary text-white;
+  }
+  .btn-primary:not(:disabled):hover {
+    background-color: #FFFFFF;
+    color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary), 0 8px 24px rgba(220, 38, 38, 0.18);
+  }
+  .btn-primary:not(:disabled):active {
+    background-color: var(--primary-hov);
+    color: #FFFFFF;
+    box-shadow: none;
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .dark .btn-primary:not(:disabled):hover {
+    background-color: #FFFFFF;
+    color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary), 0 8px 28px rgba(0, 0, 0, 0.45);
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl
-           bg-[var(--bg-tint)] hover:bg-primary-50 dark:hover:bg-primary-900/20
-           border border-primary/20 text-primary transition-all duration-200;
+    @apply btn-base;
+    background-color: var(--bg-tint);
+    color: var(--primary);
+    border-color: transparent;
+    box-shadow: inset 0 0 0 2px rgba(220, 38, 38, 0.35);
+  }
+  .btn-secondary:not(:disabled):hover {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    box-shadow: inset 0 0 0 2px var(--primary);
+  }
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .btn-ghost {
+    @apply btn-base;
+    background-color: transparent;
+    color: var(--text-2);
+    border-color: transparent;
+    box-shadow: inset 0 0 0 2px var(--border);
+  }
+  .btn-ghost:not(:disabled):hover {
+    background-color: var(--surface);
+    color: var(--text);
+    box-shadow: inset 0 0 0 2px var(--text-2);
+  }
+
+  /* "Тёмный заполненный" вариант — точно как dark-filled у референса. */
+  .btn-dark {
+    @apply btn-base;
+    background-color: var(--burgundy);
+    color: #FFFFFF;
+  }
+  .btn-dark:not(:disabled):hover {
+    background-color: #FFFFFF;
+    color: var(--burgundy);
+  }
+  .btn-dark:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 2px;
   }
 
   /* ── Nav item ── */
@@ -139,14 +217,28 @@
 
   /* ── Stat block ── */
   .stat-value {
-    font-family: "Space Grotesk", sans-serif;
-    @apply text-4xl font-bold tracking-tight text-[var(--text)];
+    font-family: "Unbounded", "Space Grotesk", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    @apply text-4xl text-[var(--text)];
   }
 
   /* ── Section heading ── */
   .section-heading {
-    font-family: "Space Grotesk", sans-serif;
-    @apply text-3xl font-bold tracking-tight text-[var(--text)];
+    font-family: "Unbounded", "Space Grotesk", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    @apply text-3xl text-[var(--text)];
+  }
+
+  /* ── Terminal-style label "[01] метка" — заимствованo у ithozyaeva.ru ── */
+  .term-label {
+    font-family: "JetBrains Mono", "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
+    @apply text-xs uppercase tracking-widest text-[var(--muted)];
+  }
+  .term-bracket {
+    @apply text-primary font-semibold;
   }
 
   /* legacy alias kept for backward compat */
